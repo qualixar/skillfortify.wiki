@@ -1,6 +1,6 @@
-# Supported Formats -- Claude Code, MCP, and OpenClaw
+# Supported Formats -- Six Agent Frameworks
 
-SkillFortify auto-detects and analyzes agent skills across the three major agent skill ecosystems as of February 2026. All formats are parsed into a unified internal representation for consistent analysis, trust scoring, lockfile generation, and SBOM output. You do not need to specify which format your project uses -- SkillFortify detects it automatically.
+SkillFortify auto-detects and analyzes agent skills across six major agent frameworks. All formats are parsed into a unified internal representation for consistent analysis, trust scoring, lockfile generation, and SBOM output. You do not need to specify which format your project uses -- SkillFortify detects it automatically.
 
 ---
 
@@ -208,8 +208,31 @@ Formats under consideration for future releases:
 
 - **[Getting Started](Getting-Started)** -- First scan walkthrough with output explanation
 - **[CLI Reference](CLI-Reference)** -- Full command options for scanning different formats
-- **[SkillFortifyBench](SkillFortifyBench)** -- How all three formats are represented in the benchmark
+- **[SkillFortifyBench](SkillFortifyBench)** -- How all six formats are represented in the benchmark
 
 ---
 
 *SkillFortify is part of the [AgentAssert](https://agentassert.com) research suite -- building formal foundations for trustworthy AI agents.*
+
+---
+
+## LangChain Tools (Added in v0.2.0)
+
+SkillFortify detects LangChain tools in Python files containing `from langchain` imports, `BaseTool` subclasses, or `@tool` decorators.
+
+**Detection:** Any `.py` file with LangChain tool patterns.
+**Extracted:** Tool name, description, shell commands, URLs, environment variables, dependencies, code blocks.
+
+## CrewAI Tools (Added in v0.2.0)
+
+SkillFortify detects CrewAI tools via `crew.yaml` definitions and Python files with `from crewai` imports.
+
+**Detection:** `crew.yaml`, `agents.yaml`, or `.py` files with CrewAI imports.
+**Extracted:** Tool name, description, crew configuration, shell commands, URLs, environment variables, code blocks.
+
+## AutoGen Tools (Added in v0.2.0)
+
+SkillFortify detects AutoGen tools via `register_for_llm` decorators and function schema dictionaries.
+
+**Detection:** `.py` files with `autogen` imports or function schema patterns.
+**Extracted:** Tool name, description, registered functions, shell commands, URLs, environment variables, code blocks.

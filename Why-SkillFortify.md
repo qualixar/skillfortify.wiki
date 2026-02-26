@@ -131,7 +131,7 @@ When skill A and skill B are installed together, new security properties (and ri
 
 3. **Supply chain tooling**: SkillFortify is the only tool that provides lockfile generation (skill-lock.json), SAT-based dependency resolution, formal trust scoring, and CycloneDX ASBOM generation. Other tools scan for threats but do not address the broader supply chain workflow.
 
-4. **Multi-format support**: SkillFortify supports all three major agent skill ecosystems: Claude Code skills, MCP server configurations, and OpenClaw manifests. Most competing tools support only one format.
+4. **Multi-format support**: SkillFortify supports all six major agent frameworks: Claude Code skills, MCP server configurations, and OpenClaw manifests. Most competing tools support only one format.
 
 5. **Peer-reviewed research**: The formal model, theorems, proofs, and benchmark methodology are documented in a 31-page peer-reviewed paper. This level of academic rigor is unique in the agent skill security space.
 

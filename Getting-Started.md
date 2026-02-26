@@ -204,7 +204,7 @@ See [CLI Reference](CLI-Reference) for full CI/CD integration details including 
 
 - **[CLI Reference](CLI-Reference)** -- Full documentation for all commands and options
 - **[FAQ](FAQ)** -- Common questions answered
-- **[Supported Formats](Supported-Formats)** -- Details on Claude Code, MCP, and OpenClaw support
+- **[Supported Formats](Supported-Formats)** -- Details on Claude Code, MCP, OpenClaw, LangChain, CrewAI, and AutoGen support
 - **[GitHub Issues](https://github.com/varun369/skillfortify/issues)** -- Report bugs or request features
 - **[GitHub Discussions](https://github.com/varun369/skillfortify/discussions)** -- Ask questions and share use cases
 

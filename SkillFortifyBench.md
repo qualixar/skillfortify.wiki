@@ -1,6 +1,6 @@
 # SkillFortifyBench -- The Agent Skill Security Benchmark
 
-SkillFortifyBench is a curated dataset of 540 agent skills designed to evaluate the accuracy of agent skill security tools. It contains both malicious and benign samples across all three major agent skill formats, covering 13 attack types derived from real-world incidents. SkillFortifyBench is the first public benchmark for agent skill security analysis with ground-truth labels, standardized evaluation metrics, and reproducible methodology.
+SkillFortifyBench is a curated dataset of 540 agent skills designed to evaluate the accuracy of agent skill security tools. It contains both malicious and benign samples across all six supported agent skill formats, covering 13 attack types derived from real-world incidents. SkillFortifyBench is the first public benchmark for agent skill security analysis with ground-truth labels, standardized evaluation metrics, and reproducible methodology.
 
 ---
 
@@ -39,7 +39,7 @@ Malicious samples were derived from three verified sources:
 
 1. **ClawHavoc campaign samples**: Skills based on the attack patterns documented in the ClawHavoc investigation (1,200+ malicious skills that infiltrated the OpenClaw marketplace in January-February 2026)
 
-2. **MalTool dataset patterns**: Attack techniques from the MalTool research paper (6,487 malicious agent tools catalogued in February 2026), adapted to the three supported skill formats
+2. **MalTool dataset patterns**: Attack techniques from the MalTool research paper (6,487 malicious agent tools catalogued in February 2026), adapted to the six supported agent frameworks
 
 3. **CVE-2026-25253 variants**: Remote code execution patterns derived from the first agent-software CVE, including variations that exploit installation, loading, and execution phases
 
@@ -77,7 +77,7 @@ Each benign sample has been verified to require only the capabilities it declare
 
 ### Format Distribution
 
-Skills are distributed across all three supported formats to ensure format-agnostic evaluation:
+Skills are distributed across all six supported formats to ensure format-agnostic evaluation:
 
 | Format | Malicious | Benign | Total |
 |--------|-----------|--------|-------|
@@ -196,12 +196,12 @@ SkillFortifyBench is the first benchmark specifically designed for agent skill s
 
 | Benchmark | Focus | Size | Agent Skills? | Ground Truth? |
 |-----------|-------|------|---------------|---------------|
-| **SkillFortifyBench** | Agent skill security | 540 | Yes (3 formats) | Yes |
+| **SkillFortifyBench** | Agent skill security | 540 | Yes (6 formats) | Yes |
 | MalTool dataset | Malicious tool cataloguing | 6,487 | Partial | Partial |
 | ToolShield eval set | Tool safety | ~100 | Partial | Yes |
 | OWASP Benchmark | Web application security | 2,740 | No | Yes |
 
-SkillFortifyBench differs from MalTool in that it includes verified benign samples for false positive measurement, covers all three major skill formats, and provides standardized evaluation metrics. MalTool is an excellent attack catalogue but was not designed as an evaluation benchmark.
+SkillFortifyBench differs from MalTool in that it includes verified benign samples for false positive measurement, covers all six major agent frameworks, and provides standardized evaluation metrics. MalTool is an excellent attack catalogue but was not designed as an evaluation benchmark.
 
 ---
 
