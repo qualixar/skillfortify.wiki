@@ -151,7 +151,7 @@ Yes. SkillFortify is tested on macOS, Linux, and Windows.
 
 ### Is there a research paper behind SkillFortify?
 
-Yes. "Formal Analysis and Supply Chain Security for Agentic AI Skills" is a 31-page peer-reviewed paper with five theorems, full proofs, and comprehensive experimental evaluation. Available on [Zenodo](https://doi.org/10.5281/zenodo.18787663).
+Yes. "Formal Analysis and Supply Chain Security for Agentic AI Skills" is a 31-page paper with five theorems, full proofs, and comprehensive experimental evaluation. Available on [Zenodo](https://doi.org/10.5281/zenodo.18787663).
 
 ### How do I cite SkillFortify?
 
@@ -168,7 +168,7 @@ Yes. "Formal Analysis and Supply Chain Security for Agentic AI Skills" is a 31-p
 
 ### What is AgentAssert?
 
-AgentAssert is a research suite building formal foundations for trustworthy AI agents. SkillFortify is the second product in the suite. The first, [AgentAssert](https://zenodo.org/records/18775393), provides design-by-contract behavioral specifications for AI agents. Together, they address agent behavior (what agents should do) and agent supply chain (ensuring the skills agents use are safe).
+AgentAssert is a research suite building formal foundations for trustworthy AI agents. SkillFortify is the second product in the suite. The first, [AgentAssert](https://arxiv.org/abs/2602.22302) ([Zenodo](https://zenodo.org/records/18775393)), provides design-by-contract behavioral specifications for AI agents. Together, they address agent behavior (what agents should do) and agent supply chain (ensuring the skills agents use are safe).
 
 ---
 

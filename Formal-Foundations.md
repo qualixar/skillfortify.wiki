@@ -233,6 +233,7 @@ These limitations are inherent to the approach and are documented for transparen
 ## Further Reading
 
 - **[Research Paper](https://doi.org/10.5281/zenodo.18787663)** -- Full 31-page paper with all five proofs, benchmark methodology, and experimental results
+- **[AgentAssert Paper](https://arxiv.org/abs/2602.22302)** -- The companion framework for agent behavioral contracts
 - **[SkillFortifyBench](SkillFortifyBench)** -- The 540-skill benchmark used to evaluate the formal analysis
 - **[Trust Levels](Trust-Levels)** -- Practical guide to trust scores and levels
 - **[Why SkillFortify](Why-SkillFortify)** -- The problem and why formal analysis is the right approach
