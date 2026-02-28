@@ -1,6 +1,6 @@
 # FAQ -- Frequently Asked Questions
 
-Answers to common questions about SkillFortify, agent skill security, formal verification, and how SkillFortify fits into the broader agent development workflow.
+Answers to common questions about SkillFortify, agent skill security, and how SkillFortify fits into the broader agent development workflow.
 
 ---
 
@@ -8,23 +8,64 @@ Answers to common questions about SkillFortify, agent skill security, formal ver
 
 ### What is SkillFortify?
 
-SkillFortify is a security tool that formally verifies what your AI agent skills can actually do. Instead of scanning for known malicious patterns (heuristic detection), SkillFortify constructs a mathematical model of each skill's capabilities and verifies that model against declared permissions. It supports Claude Code skills, MCP server configurations, and OpenClaw manifests.
+SkillFortify is a security tool that formally verifies what your AI agent skills can actually do. Instead of scanning for known malicious patterns (heuristic detection), SkillFortify constructs a mathematical model of each skill's capabilities and verifies that model against declared permissions. It supports 22 agent frameworks and auto-discovers 23 IDE configurations.
 
 ### Is SkillFortify free?
 
-Yes. SkillFortify is open source under the MIT License. There are no paid tiers, usage limits, or feature restrictions. The full source code is available at [github.com/varun369/skillfortify](https://github.com/varun369/skillfortify).
+Yes. SkillFortify is open source under the MIT License. No paid tiers, usage limits, or feature restrictions. Full source code at [github.com/varun369/skillfortify](https://github.com/varun369/skillfortify).
 
 ### Does SkillFortify work offline?
 
-Yes, entirely. SkillFortify runs locally on your machine. It does not connect to any external services, APIs, or cloud endpoints. No data leaves your machine. No API keys or accounts are required.
-
-### What programming language is SkillFortify written in?
-
-Python. It requires Python 3.11 or later and works on macOS, Linux, and Windows.
+Yes, entirely. Local scanning and analysis require no external services, APIs, or cloud endpoints. No data leaves your machine. The only exception is `registry-scan`, which connects to remote registries (MCP, PyPI, npm) by design.
 
 ### Does SkillFortify send my code anywhere?
 
-No. SkillFortify processes everything locally. It does not phone home, collect telemetry, or transmit any data. Your skill files, configurations, and analysis results stay on your machine.
+No. All local commands process everything on your machine. No telemetry, no phone-home, no data transmission.
+
+---
+
+## System Scan and Auto-Discovery
+
+### How does the system scan work?
+
+When you run `skillfortify scan` with no arguments, SkillFortify checks 23 known locations on your system where AI development tools store their configurations. For each location found, it looks for MCP configuration files and skill directories. Every skill discovered is then run through the full formal analysis pipeline. The entire process is local and takes seconds.
+
+### What IDEs and AI tools are auto-detected?
+
+SkillFortify has profiles for 23 tools: Claude Code, Cursor, VS Code (macOS and Linux), Windsurf/Codeium, Gemini CLI, OpenCode, Cline, Continue, GitHub Copilot, n8n, Roo Code, Trae, Kiro, Kode, Jules, Junie, Codex CLI, SuperVS, Zencoder, CommandCode, Factory, and Qoder. See [Supported Formats](Supported-Formats) for the full list.
+
+### How do I scan a specific framework only?
+
+Point `skillfortify scan` at the project directory containing that framework's files. SkillFortify will auto-detect which framework is present and analyze only those skills. For example, `skillfortify scan ./my-langchain-project` will detect and analyze LangChain tools in that directory.
+
+### What if an AI tool is installed but has no skills?
+
+It appears in the system scan discovery table with "(no skills detected)". SkillFortify still reports it so you have full visibility into which AI tools are present on the system.
+
+---
+
+## Dashboard
+
+### What is the dashboard?
+
+The `skillfortify dashboard` command generates a standalone HTML security report. It contains visual charts showing the security posture of your scanned skills, a detailed breakdown of findings by severity, and per-skill analysis results. The file is self-contained -- no server or internet connection needed to view it.
+
+### How do I generate a dashboard?
+
+```bash
+# System-wide dashboard (all AI tools)
+skillfortify dashboard
+
+# Project-specific dashboard
+skillfortify dashboard ./my-agent-project
+
+# Custom title, auto-open in browser
+skillfortify dashboard --title "March Audit" --open -o report.html
+```
+
+### Can I share the dashboard with my team?
+
+Yes. The HTML file is fully self-contained. Email it, upload it to your internal wiki, or include it as a CI/CD artifact. No external dependencies are required to view it.
 
 ---
 
@@ -32,37 +73,19 @@ No. SkillFortify processes everything locally. It does not phone home, collect t
 
 ### How is SkillFortify different from npm audit?
 
-`npm audit` checks packages against a database of known vulnerabilities (CVEs). It can only find vulnerabilities that have already been discovered and catalogued. If a vulnerability is not in the database, `npm audit` will not catch it.
-
-SkillFortify takes a fundamentally different approach. It formally analyzes what a skill *can do* (its capabilities) and verifies that against what it *claims to do* (its declarations). This catches novel threats that have never been seen before, because the analysis is structural, not database-driven.
-
-Think of `npm audit` as a spell checker (catches known errors) and SkillFortify as a type system (prevents entire categories of errors by construction).
+`npm audit` checks against a database of known vulnerabilities. SkillFortify formally analyzes what a skill *can do* and verifies that against what it *claims to do*. This catches novel threats that no database contains, because the analysis is structural, not database-driven.
 
 ### How is SkillFortify different from other agent skill scanners?
 
-All other agent skill security tools as of February 2026 use heuristic detection: pattern matching, YARA rules, LLM-as-judge scoring, or regex-based scanning. SkillFortify is the only tool grounded in a formal threat model with proven soundness properties. See the [full comparison table](Why-SkillFortify#comparison-skillfortify-vs-current-tools) for details.
-
-### What does "formal verification" mean?
-
-Formal verification uses mathematical proofs to demonstrate that a system has certain properties. In SkillFortify's case, the properties are: (1) the threat model is complete, (2) the analysis is sound (no false negatives for capability violations), (3) capabilities cannot be amplified beyond what is granted, (4) dependency resolution satisfies all constraints, and (5) trust scoring is monotonic. These properties are proven as theorems in the [research paper](https://doi.org/10.5281/zenodo.18787663).
-
-### What does "soundness" mean in this context?
-
-Soundness means: if the analysis says a skill is safe (no capability violations), that conclusion is correct within the formal model. The analysis does not miss capability-level threats. This is what allows SkillFortify to make a stronger guarantee than "no findings does not mean no risk."
+All other agent skill security tools as of March 2026 use heuristic detection: pattern matching, YARA rules, LLM-as-judge scoring, or regex. SkillFortify is the only tool grounded in a formal threat model with proven soundness properties.
 
 ### Can SkillFortify catch zero-day attacks?
 
-Yes, for capability-level attacks. Because SkillFortify analyzes what a skill *can do* rather than matching against known attack signatures, it detects novel attacks that no heuristic scanner has ever seen -- as long as the attack involves undeclared capabilities. The 100% precision on the 540-skill benchmark includes attack types that were created specifically for the benchmark and do not exist in any public database.
+Yes, for capability-level attacks. Because SkillFortify analyzes what a skill *can do* rather than matching known signatures, it detects novel attacks that no scanner has seen before -- as long as the attack involves undeclared capabilities.
 
 ### What kinds of attacks does SkillFortify NOT catch?
 
-SkillFortify's known limitations are documented in the paper:
-
-- **Install-time attacks** (typosquatting, dependency confusion): These require registry-level analysis, not local static analysis
-- **Heavily obfuscated code**: Skills with extreme obfuscation may resist static analysis
-- **Semantic attacks**: SkillFortify reasons about capability access, not the semantic content of data
-
-These limitations account for the 6% recall gap in the benchmark.
+Known limitations documented in the paper: install-time attacks (typosquatting, dependency confusion), heavily obfuscated code, and purely semantic attacks. These account for the 6% recall gap in the benchmark.
 
 ---
 
@@ -70,60 +93,26 @@ These limitations account for the 6% recall gap in the benchmark.
 
 ### Can I use SkillFortify in CI/CD?
 
-Yes. Use `--format json` for machine-readable output and rely on exit codes for pipeline decisions:
-
-- Exit code `0`: All checks passed
-- Exit code `1`: Findings detected (fail the build)
-- Exit code `2`: No skills found or parse error
-
-See [CLI Reference](CLI-Reference#github-actions-integration) for GitHub Actions examples.
+Yes. Use `--format json` for machine-readable output. Exit codes: `0` (all passed), `1` (findings detected), `2` (no skills found). See [CLI Reference](CLI-Reference#github-actions-integration) for GitHub Actions examples.
 
 ### What is skill-lock.json?
 
-It is the equivalent of `package-lock.json` for agent skills. It pins every skill to its exact content hash, capabilities, and trust score at the time of verification. Committing this to version control ensures that the exact same verified skill configuration is deployed across all environments. See [Skill Lock JSON](Skill-Lock-JSON) for details.
+The equivalent of `package-lock.json` for agent skills. It pins every skill to its exact content hash, capabilities, and trust score. Commit it to version control for reproducible deployments. See [Skill Lock JSON](Skill-Lock-JSON).
 
 ### What is an ASBOM?
 
-Agent Skill Bill of Materials -- a structured inventory of every agent skill in your project, generated in CycloneDX 1.6 format. It documents skill names, versions, capabilities, trust levels, and security findings for compliance and audit purposes. See [ASBOM Guide](ASBOM-Guide) for details.
+Agent Skill Bill of Materials -- a structured inventory of every agent skill in your project, generated in CycloneDX 1.6 format. For compliance and audit. See [ASBOM Guide](ASBOM-Guide).
 
-### Do I need the SAT solver extra?
+### How do I scan remote registries?
 
-The core scanning and verification features work without it. The SAT solver (`pip install skillfortify[sat]`) enables advanced constraint-based dependency resolution in the `skillfortify lock` command. If your project has complex dependency relationships between skills, install the extra. For simple projects, the default resolver is sufficient.
-
-### Can SkillFortify scan a single file?
-
-Yes. Use `skillfortify verify` for single-file analysis:
+Install the registry extra and use `registry-scan`:
 
 ```bash
-skillfortify verify .claude/skills/deploy.md
+pip install skillfortify[registry]
+skillfortify registry-scan mcp --limit 20
+skillfortify registry-scan pypi --keyword "agent-tool"
+skillfortify registry-scan npm --keyword "@modelcontextprotocol"
 ```
-
-Use `skillfortify scan` for directory-wide scanning.
-
----
-
-## Trust and Security
-
-### How are trust scores computed?
-
-Trust scores combine four signals: provenance (who published the skill), behavioral (does it pass formal analysis), community (usage and review history), and historical (maintenance track record). Each signal scores 0 to 1, and the weighted aggregate maps to a trust level (L0 through L3). See [Trust Levels](Trust-Levels) for the full breakdown.
-
-### What do the trust levels mean?
-
-| Level | Name | Meaning |
-|-------|------|---------|
-| L0 | UNSIGNED | No verified provenance. Treat as untrusted. |
-| L1 | SIGNED | Author identified. Basic provenance established. |
-| L2 | COMMUNITY_VERIFIED | Signed + behavioral checks passed + community signals. |
-| L3 | FORMALLY_VERIFIED | Highest assurance. Formal capability proof generated. |
-
-### Is a SAFE result from SkillFortify an absolute guarantee?
-
-Within the scope of the formal model, yes. If SkillFortify reports no capability violations, the skill provably cannot exceed its declared capabilities in the formal model. The formal model has documented scope boundaries (see [Formal Foundations](Formal-Foundations#known-limitations-of-the-formal-model)). Outside those boundaries (install-time attacks, heavy obfuscation), additional measures are recommended.
-
-### Should I use SkillFortify alongside other security tools?
-
-Yes. SkillFortify provides formal analysis that heuristic scanners cannot. Heuristic scanners provide coverage for some attack types (like typosquatting detection) that SkillFortify's local analysis does not cover. The tools are complementary, not competing. Defense in depth is always the right approach.
 
 ---
 
@@ -131,15 +120,11 @@ Yes. SkillFortify provides formal analysis that heuristic scanners cannot. Heuri
 
 ### Which agent frameworks are supported?
 
-As of v0.1.0: Claude Code, MCP (Model Context Protocol), and OpenClaw. See [Supported Formats](Supported-Formats) for details.
-
-### Will you add support for LangChain / CrewAI / AutoGPT?
-
-These are on the roadmap. See [Roadmap](Roadmap) for planned format additions. If you need support for a specific format, open an issue on [GitHub](https://github.com/varun369/skillfortify/issues).
+22 frameworks as of v0.3.0. See [Supported Formats](Supported-Formats) for the complete list covering Claude Code, MCP, OpenClaw, OpenAI Agents SDK, Google ADK, LangChain, CrewAI, AutoGen, and 14 more.
 
 ### What Python versions are supported?
 
-Python 3.11 and later. SkillFortify is tested on Python 3.11, 3.12, and 3.13.
+Python 3.11 and later. Tested on Python 3.11, 3.12, and 3.13.
 
 ### Does it work on Windows?
 
@@ -147,11 +132,23 @@ Yes. SkillFortify is tested on macOS, Linux, and Windows.
 
 ---
 
+## Trust and Security
+
+### How are trust scores computed?
+
+Four signals: provenance (who published), behavioral (formal analysis pass/fail), community (usage and review), and historical (maintenance record). Weighted aggregate maps to trust levels L0 through L3. See [Trust Levels](Trust-Levels).
+
+### Is a SAFE result an absolute guarantee?
+
+Within the scope of the formal model, yes. Outside documented boundaries, additional measures are recommended. See [Formal Foundations](Formal-Foundations#known-limitations-of-the-formal-model).
+
+---
+
 ## Academic and Research
 
-### Is there a research paper behind SkillFortify?
+### Is there a research paper?
 
-Yes. "Formal Analysis and Supply Chain Security for Agentic AI Skills" is a 31-page paper with five theorems, full proofs, and comprehensive experimental evaluation. Available on [Zenodo](https://doi.org/10.5281/zenodo.18787663).
+Yes. 31 pages, five theorems with full proofs, comprehensive evaluation. Available on [Zenodo](https://doi.org/10.5281/zenodo.18787663).
 
 ### How do I cite SkillFortify?
 
@@ -166,58 +163,13 @@ Yes. "Formal Analysis and Supply Chain Security for Agentic AI Skills" is a 31-p
 }
 ```
 
-### What is AgentAssert?
-
-AgentAssert is a research suite building formal foundations for trustworthy AI agents. SkillFortify is the second product in the suite. The first, [AgentAssert](https://arxiv.org/abs/2602.22302) ([Zenodo](https://zenodo.org/records/18775393)), provides design-by-contract behavioral specifications for AI agents. Together, they address agent behavior (what agents should do) and agent supply chain (ensuring the skills agents use are safe).
-
----
-
-## Performance and Scalability
-
-### How fast is SkillFortify?
-
-Average analysis time is approximately 2.5 milliseconds per skill on the benchmark suite. A typical agent project with 5-20 skills completes in under a second. SkillFortify is designed to be fast enough for CI/CD pipelines where build time matters.
-
-### Can SkillFortify handle large projects with many skills?
-
-Yes. SkillFortify scans directories recursively and processes skills independently. There is no practical limit on the number of skills in a project. The SAT-based dependency resolver handles complex constraint graphs efficiently.
-
-### Does SkillFortify scan recursively?
-
-Yes. `skillfortify scan <path>` recursively searches the directory for all supported skill formats. Subdirectories are included automatically.
-
----
-
-## Enterprise and Compliance
-
-### Is SkillFortify suitable for enterprise use?
-
-Yes. SkillFortify provides formal verification (not heuristic guesses), CycloneDX SBOM output for compliance documentation, lockfile generation for reproducible deployments, and CI/CD integration with JSON output and consistent exit codes. These are the building blocks that enterprise security and compliance teams need.
-
-### Does SkillFortify help with EU AI Act compliance?
-
-SkillFortify's ASBOM output documents third-party AI components (skills) and their risk profiles, which is relevant to EU AI Act requirements for high-risk AI systems. See [ASBOM Guide](ASBOM-Guide) for regulatory alignment details.
-
-### Can I integrate SkillFortify with existing SBOM tools?
-
-Yes. SkillFortify outputs CycloneDX 1.6 JSON, which is supported by Dependency-Track, Grype, JFrog Xray, and many other SBOM management platforms.
-
 ---
 
 ## Contributing
 
-### How can I contribute?
-
-See [CONTRIBUTING.md](https://github.com/varun369/skillfortify/blob/main/CONTRIBUTING.md) for guidelines. Contributions welcome in all areas: new format parsers, benchmark skills, documentation improvements, and bug reports.
-
-### How do I report a security vulnerability?
-
-See [SECURITY.md](https://github.com/varun369/skillfortify/blob/main/SECURITY.md) for responsible disclosure procedures. Do not report security vulnerabilities through public GitHub issues.
-
-### Where can I ask questions?
-
-- [GitHub Discussions](https://github.com/varun369/skillfortify/discussions) -- General questions, use cases, and community discussions
-- [GitHub Issues](https://github.com/varun369/skillfortify/issues) -- Bug reports and feature requests
+- **[GitHub Discussions](https://github.com/varun369/skillfortify/discussions)** -- Questions and community
+- **[GitHub Issues](https://github.com/varun369/skillfortify/issues)** -- Bugs and feature requests
+- **[SECURITY.md](https://github.com/varun369/skillfortify/blob/main/SECURITY.md)** -- Responsible disclosure for vulnerabilities
 
 ---
 

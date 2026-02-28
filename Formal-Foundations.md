@@ -210,7 +210,7 @@ Every formal model has scope boundaries. SkillFortify's formal guarantees apply 
 3. **Semantic understanding**: The formal model analyzes capabilities at the resource level (file system, network, environment). It does not reason about the semantic content of data -- for example, whether a skill is exfiltrating *sensitive* files versus reading *benign* files.
 4. **Obfuscation**: Heavily obfuscated skill code may resist static analysis. The formal guarantees assume the analysis can parse the skill's structure.
 
-These limitations are inherent to the approach and are documented for transparency. They represent areas for future research, not flaws in the current work.
+These limitations are inherent to the approach and are documented for transparency. Note that limitation 1 (install-time attacks) is partially addressed in v0.3.0 through registry scanning, which evaluates skills at the registry level before installation, extending the DY-Skill model's coverage to the pre-installation phase of the supply chain.
 
 ---
 

@@ -1,86 +1,81 @@
-# Roadmap -- What's Next for SkillFortify
+# Roadmap -- SkillFortify Development Plan
 
-SkillFortify v0.1.0 establishes the formal foundations: threat model, static analysis, capability verification, trust scoring, lockfile generation, and SBOM output. The roadmap focuses on expanding coverage, improving real-world detection, and making SkillFortify easier to integrate into existing workflows.
-
----
-
-## v0.2 -- Expanded Detection (Planned)
-
-### Install-Time Attack Detection
-
-The 6% recall gap in v0.1 comes from install-time attacks that require registry-level analysis. v0.2 targets:
-
-- **Typosquatting detection**: Identify skills with names suspiciously similar to popular legitimate skills
-- **Dependency confusion**: Detect skills that exploit namespace ambiguity between internal and public registries
-- **Registry verification**: Validate skill provenance against registry metadata
-
-### Real-World Benchmark Expansion
-
-- Expand SkillFortifyBench beyond 540 skills with community-contributed samples
-- Add real-world skill samples from public registries
-- Include edge cases discovered through community feedback
-
-### Additional Format Support
-
-- LangChain tool definitions
-- CrewAI skill format
+This page tracks completed milestones and planned development.
 
 ---
 
-## v0.3 -- Runtime and IDE Integration (Planned)
+## Completed Releases
 
-### Runtime Monitoring
+### v0.1.0 -- Foundation (February 2026)
 
-- Capability enforcement during skill execution (not just at scan time)
-- Runtime detection of capability violations that static analysis cannot predict
-- Integration with agent runtimes for live monitoring
+Established the formal foundations for agent skill supply chain security.
 
-### IDE Integration
+- Formal threat model (DY-Skill attacker model, 5 supply chain phases)
+- Static analysis with capability inference
+- Trust scoring with 4-signal algebra (L0 through L3)
+- Lockfile generation (`skill-lock.json`)
+- CycloneDX 1.6 ASBOM output
+- 540-skill benchmark (96.95% F1, 100% precision)
+- 5 CLI commands: scan, verify, lock, trust, sbom
+- Support for 3 formats: Claude Code, MCP, OpenClaw
+- 31-page research paper with 5 theorems
 
-- VS Code extension for inline skill verification
-- Real-time findings as you edit skill files
-- Trust level indicators in the editor sidebar
+### v0.2.0 -- Expanded Coverage (February 2026)
 
-### GitHub Action
+Broadened format support and improved detection.
 
-- Official `skillfortify/scan@v1` GitHub Action
-- Configuration via `.github/skillfortify.yml`
-- Pull request annotations with findings
+- 3 additional agent framework parsers
+- Expanded benchmark with community samples
+- CI/CD integration improvements
+- Refactored codebase to enterprise-grade modularity
+
+### v0.3.0 -- System Discovery and Dashboard (March 2026)
+
+Transformed SkillFortify from a project scanner into a system-wide security tool.
+
+- **22 agent frameworks supported** (up from 6)
+- **System auto-discovery**: `skillfortify scan` with no arguments scans all AI tools
+- **23 IDE profiles**: Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Cline, Continue, GitHub Copilot, n8n, Roo Code, Trae, Kiro, Kode, Jules, Junie, Codex CLI, and more
+- **HTML Dashboard**: `skillfortify dashboard` generates standalone visual security reports
+- **Framework listing**: `skillfortify frameworks` displays all supported frameworks
+- **Registry scanning**: `skillfortify registry-scan` for MCP, PyPI, and npm marketplaces
+- **1,818 tests** (up from 675)
+- 9 CLI commands (up from 5)
 
 ---
 
-## v1.0 -- Enterprise Features (Vision)
+## Planned
 
-### Enterprise Dashboard
+### v0.4 -- Advanced Detection
 
-- Centralized visibility across all agent projects
-- Fleet-wide trust score monitoring
-- Policy enforcement (minimum trust levels, required capabilities)
-- Audit log and compliance reporting
+- **Install-time attack detection**: Typosquatting, dependency confusion, namespace squatting
+- **Enhanced registry scanning**: Deeper analysis of remote marketplace entries
+- **Policy engine**: Define organizational rules for skill approval (minimum trust levels, required capabilities, blocked patterns)
 
-### Cryptographic Skill Signing
+### v0.5 -- Runtime and IDE Integration
 
-- Keyless signing protocol for skill authors (inspired by Sigstore)
-- Signature verification during scanning
-- Organizational signing authority
+- **Runtime monitoring**: Capability enforcement during skill execution, not just at scan time
+- **VS Code extension**: Inline verification as you edit skill files
+- **Official GitHub Action**: `skillfortify/scan@v1` with pull request annotations
 
-### Advanced Composition Analysis
+### v1.0 -- Enterprise Features (Vision)
 
-- Cross-skill interaction analysis at scale
-- Policy-based composition rules (e.g., "no two skills may both have network:WRITE")
-- Integration with AgentAssert behavioral contracts
+- **Fleet dashboard**: Centralized visibility across all agent projects in an organization
+- **Cryptographic skill signing**: Keyless signing protocol for skill authors
+- **Advanced composition analysis**: Cross-skill interaction rules and policy enforcement
+- **Integration with AgentAssert behavioral contracts**: Skills verified against agent-level specifications
 
 ---
 
 ## How to Contribute
 
-SkillFortify is open source (MIT License). Contributions are welcome in all areas:
+SkillFortify is open source (MIT License). Contributions are welcome:
 
-- **New format parsers**: Add support for agent frameworks not yet covered
-- **Benchmark skills**: Contribute malicious and benign samples to SkillFortifyBench
-- **Bug reports**: File issues at [github.com/varun369/skillfortify/issues](https://github.com/varun369/skillfortify/issues)
-- **Documentation**: Improve wiki pages, add tutorials, fix typos
-- **Research**: Extend the formal model, propose new theorems, identify edge cases
+- **New framework parsers**: Add detection for frameworks not yet covered
+- **Benchmark skills**: Contribute samples to SkillFortifyBench
+- **Bug reports**: [github.com/varun369/skillfortify/issues](https://github.com/varun369/skillfortify/issues)
+- **Documentation**: Improve wiki pages, add tutorials
+- **Research**: Extend the formal model, propose new theorems
 
 See [CONTRIBUTING.md](https://github.com/varun369/skillfortify/blob/main/CONTRIBUTING.md) for guidelines.
 
@@ -88,7 +83,7 @@ See [CONTRIBUTING.md](https://github.com/varun369/skillfortify/blob/main/CONTRIB
 
 ## Feature Requests
 
-Have an idea for SkillFortify? Open a discussion on [GitHub Discussions](https://github.com/varun369/skillfortify/discussions) or file a feature request as an issue. The roadmap is shaped by real developer needs.
+Open a discussion on [GitHub Discussions](https://github.com/varun369/skillfortify/discussions) or file a feature request as an issue. The roadmap is shaped by real developer needs.
 
 ---
 

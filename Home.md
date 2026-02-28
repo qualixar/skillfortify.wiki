@@ -1,16 +1,16 @@
 # SkillFortify -- Formal Verification for Agent Skill Supply Chains
 
-**SkillFortify** is the first security tool that formally verifies what your AI agent skills can actually do -- instead of guessing with heuristic pattern matching. Grounded in five mathematical theorems with full proofs, SkillFortify provides soundness-guaranteed analysis for Claude Code skills, MCP server configurations, and OpenClaw manifests. If SkillFortify reports no violations, the capability bounds in the formal model are assured. Zero false positives on the benchmark suite. Open source under MIT License.
+**SkillFortify** is the first security tool that formally verifies what your AI agent skills can actually do -- instead of guessing with heuristic pattern matching. Grounded in five mathematical theorems with full proofs, SkillFortify provides soundness-guaranteed analysis across **22 agent frameworks** and **23 IDE configurations**. One command scans every AI tool on your system. Zero false positives on the benchmark suite. Open source under MIT License.
 
 ---
 
 ## Why SkillFortify Exists
 
-In January 2026, the **ClawHavoc** campaign infiltrated 1,200+ malicious skills into the largest AI agent marketplace. A month later, researchers catalogued **6,487 malicious agent tools** that conventional scanners cannot detect. **CVE-2026-25253** demonstrated remote code execution through a single compromised skill.
+In January 2026, the **ClawHavoc** campaign infiltrated 1,200+ malicious skills into the largest AI agent marketplace. Researchers catalogued **6,487 malicious agent tools** that conventional scanners cannot detect. **CVE-2026-25253** demonstrated remote code execution through a single compromised skill.
 
-The industry responded with a dozen heuristic scanning tools -- YARA rules, LLM-as-judge scoring, regex patterns. Every one of them shares the same fundamental limitation: **absence of findings does not mean absence of risk.**
+The industry responded with heuristic scanning tools -- YARA rules, LLM-as-judge scoring, regex patterns. Every one shares the same limitation: **absence of findings does not mean absence of risk.**
 
-SkillFortify solves this with formal verification. Instead of checking for known bad patterns, SkillFortify constructs a mathematical model of what each skill can and cannot do -- and verifies that model against declared capabilities. The same category of guarantee used to verify cryptographic protocols and flight control software, applied to agent skills for the first time.
+SkillFortify solves this with formal verification. It constructs a mathematical model of what each skill can and cannot do -- and verifies that model against declared capabilities. The same category of guarantee used to verify cryptographic protocols and flight control software, applied to agent skills for the first time.
 
 ---
 
@@ -20,61 +20,51 @@ SkillFortify solves this with formal verification. Instead of checking for known
 # Install
 pip install skillfortify
 
-# Scan your agent project
+# Scan your entire system -- auto-discovers ALL AI tools
+skillfortify scan
+
+# Scan a specific project
 skillfortify scan ./my-agent-project
 
-# Verify a single skill
-skillfortify verify .claude/skills/deploy.md
+# Generate an interactive HTML security dashboard
+skillfortify dashboard
 
-# Generate a lockfile for reproducible configurations
-skillfortify lock ./my-agent-project
-
-# Compute trust score for a skill
-skillfortify trust .claude/skills/deploy.md
-
-# Generate CycloneDX SBOM for compliance
-skillfortify sbom ./my-agent-project
+# List all 22 supported frameworks
+skillfortify frameworks
 ```
 
 **Requirements:** Python 3.11+ | Works on macOS, Linux, Windows | Runs entirely offline | MIT License
 
 ---
 
-## How It Works at a Glance
+## 22 Supported Agent Frameworks
 
-SkillFortify analyzes agent skills in three steps:
+SkillFortify analyzes skills, tools, and configurations across the entire agent ecosystem:
 
-1. **Discover**: Auto-detect all agent skills in your project directory. Claude Code skills (`.claude/skills/*.md`), MCP servers (`mcp.json`), and OpenClaw manifests (`.claw/**/*`) are all detected automatically.
+| Tier | Frameworks |
+|------|-----------|
+| **Major Platforms** | Claude Code, MCP, OpenClaw, OpenAI Agents SDK, Google ADK, Anthropic Agent SDK |
+| **Orchestration** | LangChain, CrewAI, AutoGen, Semantic Kernel, LlamaIndex, PydanticAI, Haystack |
+| **Agent Frameworks** | Agno (Phidata), CAMEL-AI, MetaGPT, Composio, Mastra |
+| **Workflow Builders** | n8n, Flowise, Dify Plugins |
 
-2. **Analyze**: For each skill, SkillFortify infers the capabilities the skill actually requires -- file system access, network access, command execution, environment variable reads -- and compares them against what the skill declares. This is formal static analysis, not pattern matching.
+Run `skillfortify frameworks` for the full list with detection patterns.
 
-3. **Report**: Skills that stay within their declared capabilities are marked SAFE. Skills that exceed them -- or exhibit known malicious patterns -- are flagged with findings ranked by severity (LOW, MEDIUM, HIGH, CRITICAL).
+---
 
-### Example Output
-
-```
-+----------------------+--------+--------+----------+-------------+
-|                      SkillFortify Scan Results                  |
-+----------------------+--------+--------+----------+-------------+
-| Skill                | Format | Status | Findings | Max Severity|
-+----------------------+--------+--------+----------+-------------+
-| deploy-automation    | Claude | SAFE   |        0 | -           |
-| data-export          | MCP    | UNSAFE |        2 | HIGH        |
-| weather-lookup       | Claude | SAFE   |        0 | -           |
-| analytics-collector  | Claw   | UNSAFE |        1 | CRITICAL    |
-+----------------------+--------+--------+----------+-------------+
-4 skills scanned | 2 safe | 2 unsafe | 3 total findings
-```
-
-### Five Commands, One Tool
+## Nine Commands, One Tool
 
 | Command | Purpose |
 |---------|---------|
-| `skillfortify scan <path>` | Discover and analyze all skills in a project |
+| `skillfortify scan` | Auto-discover all AI tools on your system and analyze every skill found |
+| `skillfortify scan <path>` | Scan a specific project directory |
 | `skillfortify verify <skill>` | Formally verify a single skill file |
 | `skillfortify lock <path>` | Generate `skill-lock.json` for reproducible configurations |
 | `skillfortify trust <skill>` | Compute multi-signal trust score for a skill |
 | `skillfortify sbom <path>` | Generate CycloneDX 1.6 Agent Skill Bill of Materials |
+| `skillfortify frameworks` | List all 22 supported frameworks with detection patterns |
+| `skillfortify dashboard` | Generate a standalone HTML security report |
+| `skillfortify registry-scan` | Scan remote registries (MCP, PyPI, npm) for supply chain risks |
 
 ---
 
@@ -82,13 +72,14 @@ SkillFortify analyzes agent skills in three steps:
 
 | Metric | Value |
 |--------|-------|
-| **Tests** | 606 passing |
+| **Tests** | 1,818 passing |
+| **Supported Frameworks** | 22 |
+| **IDE Profiles** | 23 (auto-discovery) |
 | **Benchmark Size** | 540 skills (270 malicious, 270 benign) |
 | **F1 Score** | 96.95% |
 | **Precision** | 100% (zero false positives) |
 | **Recall** | 94.12% |
 | **Analysis Speed** | ~2.5 ms per skill |
-| **Supported Formats** | Claude Code, MCP, OpenClaw |
 | **Paper** | 31 pages, 5 theorems with proofs |
 
 ---
@@ -103,9 +94,9 @@ SkillFortify analyzes agent skills in three steps:
 
 ### Using SkillFortify
 
-- **[Getting Started](Getting-Started)** -- Installation, first scan walkthrough, understanding output
-- **[CLI Reference](CLI-Reference)** -- All five commands with full options, examples, and exit codes
-- **[Supported Formats](Supported-Formats)** -- Claude Code skills, MCP servers, OpenClaw manifests
+- **[Getting Started](Getting-Started)** -- Installation, system scan walkthrough, dashboard generation
+- **[CLI Reference](CLI-Reference)** -- All nine commands with full options, examples, and exit codes
+- **[Supported Formats](Supported-Formats)** -- All 22 agent frameworks with detection patterns
 
 ### Supply Chain Security
 
@@ -159,7 +150,7 @@ SkillFortify is the second product in a research program building formal foundat
 | **SkillFortify** | How to VERIFY and SECURE the agent supply chain | Current |
 | More coming | Formal methods for agent testing, communication, and memory | Planned |
 
-Together, AgentAssert specifies what agents SHOULD do. SkillFortify ensures the skills they USE are safe. Two sides of the same problem: making AI agents reliable enough for production.
+Together, AgentAssert specifies what agents SHOULD do. SkillFortify ensures the skills they USE are safe.
 
 ---
 

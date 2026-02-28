@@ -1,176 +1,105 @@
-# Supported Formats -- Six Agent Frameworks
+# Supported Formats -- 22 Agent Frameworks
 
-SkillFortify auto-detects and analyzes agent skills across six major agent frameworks. All formats are parsed into a unified internal representation for consistent analysis, trust scoring, lockfile generation, and SBOM output. You do not need to specify which format your project uses -- SkillFortify detects it automatically.
+SkillFortify auto-detects and analyzes agent skills across 22 agent frameworks as of v0.3.0. All formats are parsed into a unified internal representation for consistent analysis, trust scoring, lockfile generation, and SBOM output. You do not need to specify which framework your project uses -- SkillFortify detects it automatically.
 
----
-
-## Format Overview
-
-| Format | Detection Source | Skill Location | Ecosystem |
-|--------|-----------------|----------------|-----------|
-| **Claude Code Skills** | `.claude/` directory | `.claude/skills/*.md` | Anthropic's Claude Code agent |
-| **MCP Servers** | `mcp.json` or `mcp_config.json` | Server configuration entries | Model Context Protocol ecosystem |
-| **OpenClaw Skills** | `.claw/` directory | `.claw/**/*` | OpenClaw agent framework |
+Run `skillfortify frameworks` to see the full table in your terminal.
 
 ---
 
-## Claude Code Skills
+## Framework Reference
 
-### What Are Claude Code Skills
+### Tier 1: Major AI Platforms
 
-Claude Code skills are markdown files that define capabilities, instructions, and tool access for Anthropic's Claude Code agent. Skills are stored in the `.claude/skills/` directory within a project and are loaded automatically when Claude Code operates on that project.
+| # | Framework | Format ID | Detection Pattern |
+|---|-----------|-----------|-------------------|
+| 1 | **Claude Code Skills** | `claude` | `.claude/skills/*.md` |
+| 2 | **MCP Configs** | `mcp` | `mcp.json`, `mcp_config.json` |
+| 3 | **MCP Servers** | `mcp_server` | Server files using MCP SDK |
+| 4 | **OpenClaw** | `openclaw` | `.claw/*.yaml` |
+| 5 | **OpenAI Agents SDK** | `openai_agents` | `@function_tool`, `Agent()` |
+| 6 | **Google ADK** | `google_adk` | Google ADK imports |
+| 7 | **Anthropic Agent SDK** | `anthropic_sdk` | `@tool`, `MCPServer` |
 
-### Detection
+### Tier 2: Orchestration Frameworks
 
-SkillFortify detects Claude Code skills when it finds a `.claude/` directory in the scanned path. It then reads all `.md` files within `.claude/skills/` and any subdirectories.
+| # | Framework | Format ID | Detection Pattern |
+|---|-----------|-----------|-------------------|
+| 8 | **LangChain** | `langchain` | `BaseTool`, `@tool` |
+| 9 | **CrewAI** | `crewai` | `crew.yaml` |
+| 10 | **AutoGen** | `autogen` | `@register_for_llm` |
+| 11 | **Semantic Kernel** | `semantic_kernel` | `@kernel_function` |
+| 12 | **LlamaIndex** | `llamaindex` | `FunctionTool`, `ReActAgent` |
+| 13 | **PydanticAI** | `pydanticai` | `@agent.tool` |
+| 14 | **Haystack** | `haystack` | `Pipeline`, `Tool` |
 
-### What Gets Analyzed
+### Tier 3: Agent Frameworks
 
-- Capability declarations (file system, network, command execution)
-- Tool access patterns referenced in the skill text
-- Resource access instructions (paths, URLs, environment variables)
-- Permission scope (what the skill instructs the agent to do)
+| # | Framework | Format ID | Detection Pattern |
+|---|-----------|-----------|-------------------|
+| 15 | **Agno (Phidata)** | `agno` | `Agent()`, `Toolkit` |
+| 16 | **CAMEL-AI** | `camel` | `ChatAgent`, `RolePlaying` |
+| 17 | **MetaGPT** | `metagpt` | `Role`, `Action`, `@register_tool` |
+| 18 | **Composio** | `composio` | `Action`, `App`, `@action` |
+| 19 | **Mastra** | `mastra` | `createTool()` (TypeScript) |
 
-### Example Scan
+### Tier 4: Workflow Builders
+
+| # | Framework | Format ID | Detection Pattern |
+|---|-----------|-----------|-------------------|
+| 20 | **n8n** | `n8n` | `*.workflow.json` |
+| 21 | **Flowise** | `flowise` | Chatflow JSON files |
+| 22 | **Dify Plugins** | `dify` | `manifest.yaml` |
+
+---
+
+## System Auto-Discovery (23 IDE Profiles)
+
+When you run `skillfortify scan` with no arguments, SkillFortify probes 23 known IDE and AI tool locations on your system:
+
+| IDE/Tool | Location Probed |
+|----------|----------------|
+| Claude Code | `~/.claude/` |
+| Cursor | `~/.cursor/` |
+| VS Code | Platform-specific config directory |
+| Windsurf/Codeium | `~/.codeium/` |
+| Gemini CLI | `~/.gemini/` |
+| OpenCode | `~/.opencode/` |
+| Cline | `~/.cline/` |
+| Continue | `~/.continue/` |
+| GitHub Copilot | `~/.copilot/` |
+| n8n | `~/.n8n/` |
+| Roo Code | `~/.roo/` |
+| Trae | `~/.trae/` |
+| Kiro | `~/.kiro/` |
+| Kode | `~/.kode/` |
+| Jules | `~/.jules/` |
+| Junie | `~/.junie/` |
+| Codex CLI | `~/.codex/` |
+| SuperVS | `~/.supervs/` |
+| Zencoder | `~/.zencoder/` |
+| CommandCode | `~/.commandcode/` |
+| Factory | `~/.factory/` |
+| Qoder | `~/.qoder/` |
+| VS Code (Linux) | `~/.config/Code/` |
+
+Each location is checked for MCP configuration files and skill directories. If an AI tool is installed but has no skills configured, it appears in the discovery table with "(no skills detected)".
+
+---
+
+## Mixed-Framework Projects
+
+A project can contain skills in multiple frameworks. All are detected and analyzed together:
 
 ```bash
-# Project structure
-my-project/
-  .claude/
-    skills/
-      deploy.md
-      code-review.md
-      testing.md
-  src/
-  ...
-
-# Scan
-skillfortify scan ./my-project
-# Detects 3 Claude Code skills
-```
-
----
-
-## MCP Servers (Model Context Protocol)
-
-### What Are MCP Servers
-
-The Model Context Protocol (MCP) defines a standard interface for connecting AI agents to external tools and data sources. MCP servers expose capabilities (tools, resources, prompts) that agents can invoke. Server configurations are defined in `mcp.json` or `mcp_config.json` files.
-
-### Detection
-
-SkillFortify detects MCP configurations when it finds `mcp.json` or `mcp_config.json` in the scanned path. Each server entry in the configuration is treated as a separate skill for analysis purposes.
-
-### What Gets Analyzed
-
-- Server command and arguments (what process is launched)
-- Environment variable declarations (what secrets are passed)
-- Tool capabilities exposed by each server
-- Resource access patterns
-- Network endpoints referenced in configuration
-
-### Example Scan
-
-```bash
-# Project structure
-my-project/
-  mcp.json
-  src/
-  ...
-
-# mcp.json content:
-# {
-#   "mcpServers": {
-#     "weather": { "command": "npx", "args": ["weather-server"] },
-#     "database": { "command": "python", "args": ["db-mcp.py"] }
-#   }
-# }
-
-# Scan
-skillfortify scan ./my-project
-# Detects 2 MCP server configurations
-```
-
----
-
-## OpenClaw Skills
-
-### What Are OpenClaw Skills
-
-OpenClaw is an agent framework with a marketplace of community-contributed skills. Skills are defined as structured manifests (typically YAML) stored in the `.claw/` directory. OpenClaw grew to 228,000+ GitHub stars by February 2026, making it one of the largest agent skill ecosystems -- and the primary target of the ClawHavoc attack campaign.
-
-### Detection
-
-SkillFortify detects OpenClaw skills when it finds a `.claw/` directory in the scanned path. It recursively reads all files within the directory structure.
-
-### What Gets Analyzed
-
-- Skill manifest declarations (capabilities, permissions, dependencies)
-- Action definitions and their resource requirements
-- Dependency declarations between skills
-- Execution environment requirements
-- Network and file system access patterns
-
-### Example Scan
-
-```bash
-# Project structure
-my-project/
-  .claw/
-    analytics.yaml
-    notifications.yaml
-    data-pipeline/
-      extract.yaml
-      transform.yaml
-  src/
-  ...
-
-# Scan
-skillfortify scan ./my-project
-# Detects 4 OpenClaw skills
-```
-
----
-
-## Auto-Detection Behavior
-
-### Priority and Coexistence
-
-SkillFortify scans for all formats simultaneously. A project can contain skills in multiple formats, and all will be detected and analyzed:
-
-```bash
-# Project with mixed formats
 my-project/
   .claude/skills/deploy.md     # Claude Code skill
   mcp.json                     # MCP server configs
-  .claw/analytics.yaml         # OpenClaw skill
+  tools/search.py              # LangChain tool
+  crew.yaml                    # CrewAI config
 
-# All three are detected
 skillfortify scan ./my-project
-# 3 skills detected: 1 Claude, 1 MCP, 1 OpenClaw
+# All four frameworks detected
 ```
-
-### Detection Criteria
-
-| Format | Required Files/Directories |
-|--------|---------------------------|
-| Claude Code | `.claude/` directory exists AND contains `.md` files in `skills/` |
-| MCP | `mcp.json` or `mcp_config.json` exists in the scanned directory |
-| OpenClaw | `.claw/` directory exists AND contains skill files |
-
-### When No Skills Are Found
-
-If SkillFortify does not detect any skills in the scanned directory, it exits with code `2` and reports:
-
-```
-No agent skills detected in: ./my-project
-Looked for: .claude/skills/*.md, mcp.json, .claw/**/*
-```
-
-Check that:
-1. You are scanning the correct directory
-2. Skill files are in the expected locations
-3. File extensions match the expected patterns
 
 ---
 
@@ -185,54 +114,25 @@ Regardless of the original format, all skills go through the same analysis pipel
 5. **Trust scoring**: Trust signals are evaluated for the skill
 6. **Reporting**: Results are presented in the unified output format
 
-This means the same severity levels, trust scores, and lockfile format apply across all formats. A CRITICAL finding on a Claude Code skill means the same thing as a CRITICAL finding on an OpenClaw skill.
+A CRITICAL finding on a Claude Code skill means the same thing as a CRITICAL finding on a LangChain tool.
 
 ---
 
 ## Adding Support for New Formats
 
-SkillFortify is designed to be extensible. Support for additional agent skill formats is planned for future releases. If you use an agent framework not currently supported, you can:
+SkillFortify is designed to be extensible. If you use an agent framework not currently supported:
 
-1. **Request support**: Open an issue on [GitHub](https://github.com/varun369/skillfortify/issues) with details about the format
-2. **Contribute a parser**: See [CONTRIBUTING.md](https://github.com/varun369/skillfortify/blob/main/CONTRIBUTING.md) for guidelines on adding format support
-
-Formats under consideration for future releases:
-- LangChain tool definitions
-- CrewAI skill format
-- AutoGPT plugin manifests
-- Custom agent frameworks with structured skill definitions
+1. **Request support**: Open an issue on [GitHub](https://github.com/varun369/skillfortify/issues)
+2. **Contribute a parser**: See [CONTRIBUTING.md](https://github.com/varun369/skillfortify/blob/main/CONTRIBUTING.md)
 
 ---
 
 ## Further Reading
 
 - **[Getting Started](Getting-Started)** -- First scan walkthrough with output explanation
-- **[CLI Reference](CLI-Reference)** -- Full command options for scanning different formats
-- **[SkillFortifyBench](SkillFortifyBench)** -- How all six formats are represented in the benchmark
+- **[CLI Reference](CLI-Reference)** -- Full command options including system scan and dashboard
+- **[SkillFortifyBench](SkillFortifyBench)** -- How frameworks are represented in the benchmark
 
 ---
 
 *SkillFortify is part of the [AgentAssert](https://agentassert.com) research suite -- building formal foundations for trustworthy AI agents.*
-
----
-
-## LangChain Tools (Added in v0.2.0)
-
-SkillFortify detects LangChain tools in Python files containing `from langchain` imports, `BaseTool` subclasses, or `@tool` decorators.
-
-**Detection:** Any `.py` file with LangChain tool patterns.
-**Extracted:** Tool name, description, shell commands, URLs, environment variables, dependencies, code blocks.
-
-## CrewAI Tools (Added in v0.2.0)
-
-SkillFortify detects CrewAI tools via `crew.yaml` definitions and Python files with `from crewai` imports.
-
-**Detection:** `crew.yaml`, `agents.yaml`, or `.py` files with CrewAI imports.
-**Extracted:** Tool name, description, crew configuration, shell commands, URLs, environment variables, code blocks.
-
-## AutoGen Tools (Added in v0.2.0)
-
-SkillFortify detects AutoGen tools via `register_for_llm` decorators and function schema dictionaries.
-
-**Detection:** `.py` files with `autogen` imports or function schema patterns.
-**Extracted:** Tool name, description, registered functions, shell commands, URLs, environment variables, code blocks.

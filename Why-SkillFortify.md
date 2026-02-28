@@ -116,9 +116,10 @@ When skill A and skill B are installed together, new security properties (and ri
 | **Lockfile generation** | skill-lock.json | No | No | No | No | No |
 | **Trust score algebra** | Formal | No | No | No | No | No |
 | **ASBOM (CycloneDX)** | 1.6 | No | No | No | No | No |
-| **Claude Code support** | Yes | No | No | No | No | No |
-| **MCP support** | Yes | Yes | Yes | Yes | Partial | Yes |
-| **OpenClaw support** | Yes | Unknown | Yes | Unknown | Partial | No |
+| **Agent frameworks** | 22 | Limited | 2-3 | Limited | 1-2 | 1 |
+| **System auto-discovery** | 23 IDE profiles | No | No | No | No | No |
+| **HTML dashboard** | Yes | No | No | No | No | No |
+| **Registry scanning** | Yes | No | No | No | No | No |
 | **Peer-reviewed paper** | 31 pages, 5 theorems | No | No | No | 1 paper | No |
 | **Runs offline** | Yes | No (cloud) | Yes | Unknown | Yes | Yes |
 | **License** | MIT (free) | Freemium | Free | Unknown | Free | Free |
@@ -127,13 +128,11 @@ When skill A and skill B are installed together, new security properties (and ri
 
 1. **Formal verification vs heuristic detection**: SkillFortify is the only tool grounded in a formal threat model with proven soundness properties. Every other tool uses pattern matching, rules, or LLM-based detection.
 
-2. **Zero false positives**: On the 540-skill SkillFortifyBench benchmark, SkillFortify achieved 100% precision. No safe skill was incorrectly flagged as malicious. This is a direct consequence of the sound formal model.
+2. **Zero false positives**: On the 540-skill SkillFortifyBench benchmark, SkillFortify achieved 100% precision. This is a direct consequence of the sound formal model.
 
-3. **Supply chain tooling**: SkillFortify is the only tool that provides lockfile generation (skill-lock.json), SAT-based dependency resolution, formal trust scoring, and CycloneDX ASBOM generation. Other tools scan for threats but do not address the broader supply chain workflow.
+3. **Full supply chain coverage**: Lockfile generation, dependency resolution, formal trust scoring, CycloneDX ASBOM generation, registry scanning, system-wide auto-discovery, and enterprise dashboards. Other tools scan for threats but do not address the broader supply chain workflow.
 
-4. **Multi-format support**: SkillFortify supports all six major agent frameworks: Claude Code skills, MCP server configurations, and OpenClaw manifests. Most competing tools support only one format.
-
-5. **Peer-reviewed research**: The formal model, theorems, proofs, and benchmark methodology are documented in a 31-page peer-reviewed paper. This level of academic rigor is unique in the agent skill security space.
+4. **22 agent frameworks, 23 IDE profiles**: The broadest coverage of any tool in this space, with automatic discovery of every agent skill configuration across your development environment.
 
 ---
 
@@ -151,7 +150,9 @@ The agent skill problem is fundamentally a supply chain problem. Every piece of 
 | Socket.dev (behavioral analysis) | Formal behavioral analysis | **SkillFortify provides this** |
 | Snyk / Dependabot (automated scanning) | Automated skill scanning | **SkillFortify provides this** |
 
-SkillFortify is not just a scanner -- it is the beginning of a supply chain security infrastructure for the agent skill ecosystem.
+With v0.3.0, SkillFortify added registry scanning -- the ability to evaluate skills directly from package registries before they are installed. This closes the pre-installation gap and makes SkillFortify a complete supply chain security solution, from marketplace evaluation through runtime verification.
+
+SkillFortify is not just a scanner -- it is the supply chain security infrastructure for the agent skill ecosystem.
 
 ---
 
@@ -159,11 +160,11 @@ SkillFortify is not just a scanner -- it is the beginning of a supply chain secu
 
 ### Developers Building with Agent Skills
 
-If you install agent skills from any source -- the Anthropic marketplace, community MCP servers, OpenClaw registries -- those skills can access your files, environment, and network. SkillFortify tells you exactly what capabilities each skill requires and whether they exceed what the skill declares.
+If you install agent skills from any source -- across any of the 22 supported agent frameworks -- those skills can access your files, environment, and network. SkillFortify auto-discovers every skill configuration across your development environment (23 IDE profiles supported) and tells you exactly what capabilities each skill requires and whether they exceed what the skill declares. You can also scan registry packages before installing them.
 
 ### Security Teams at Enterprises
 
-After SolarWinds and Log4j, supply chain security is a board-level concern at every Fortune 500 company. As enterprises adopt AI agents, the skill supply chain becomes the next frontier. SkillFortify provides the compliance documentation (CycloneDX SBOM), audit trails (lockfiles), and formal verification that enterprise security teams require.
+After SolarWinds and Log4j, supply chain security is a board-level concern at every Fortune 500 company. As enterprises adopt AI agents, the skill supply chain becomes the next frontier. SkillFortify provides the compliance documentation (CycloneDX SBOM), audit trails (lockfiles), interactive HTML dashboards for reporting, and formal verification that enterprise security teams require.
 
 ### AI Agent Framework Authors
 
@@ -175,7 +176,7 @@ The DY-Skill threat model, capability lattice, and trust algebra are contributio
 
 ### DevOps and Platform Engineers
 
-If you manage agent infrastructure or deployment pipelines, SkillFortify integrates into CI/CD workflows with JSON output and consistent exit codes. Add `skillfortify scan . --format json` to your pipeline to catch skill security issues before they reach production.
+If you manage agent infrastructure or deployment pipelines, SkillFortify integrates into CI/CD workflows with JSON output, HTML dashboards, and consistent exit codes. Use system-wide discovery to audit every agent configuration across developer workstations, or add `skillfortify scan . --format json` to your pipeline to catch skill security issues before they reach production.
 
 ---
 
@@ -183,7 +184,7 @@ If you manage agent infrastructure or deployment pipelines, SkillFortify integra
 
 Agent skills are powerful. They give AI agents the ability to read files, execute commands, access networks, and interact with external services. That power comes with risk -- and that risk needs to be managed with the same rigor applied to any other software supply chain.
 
-Heuristic scanning is a good start but has a known ceiling. Formal verification raises that ceiling by providing mathematical guarantees about what skills can and cannot do. SkillFortify brings formal verification to the agent skill ecosystem for the first time.
+Heuristic scanning is a good start but has a known ceiling. Formal verification raises that ceiling by providing mathematical guarantees about what skills can and cannot do. SkillFortify brings formal verification to the agent skill ecosystem for the first time -- with support for 22 agent frameworks, system-wide auto-discovery, interactive dashboards for enterprise reporting, and registry scanning to evaluate skills before installation.
 
 ---
 
